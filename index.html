@@ -77,7 +77,22 @@
     }
 
     .header-actions {
-      display: flex; align-items: center; gap: 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .btn-cosmology {
+      background: rgba(124, 58, 237, 0.15);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      color: #c4b5fd;
+      font-size: 12px; font-weight: 600;
+      padding: 7px 14px; border-radius: 6px;
+      cursor: pointer; transition: all 0.2s ease;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .btn-cosmology:hover {
+      background: rgba(124, 58, 237, 0.28);
+      border-color: #a78bfa;
+      color: #ffffff;
+      box-shadow: 0 0 15px rgba(124, 58, 237, 0.35);
     }
     .btn-scientific {
       background: rgba(2, 132, 199, 0.12);
@@ -360,8 +375,11 @@
       </div>
     </div>
     <div class="header-actions">
+      <button class="btn-cosmology" onclick="openCosmologyModal()">
+        <span>Космически Произход & Философия</span>
+      </button>
       <button class="btn-scientific" onclick="openModal()">
-        <span>Scientific Methodology & Evidence</span>
+        <span>Scientific Evidence & Proofs</span>
       </button>
       <div class="status-indicator">
         <div class="status-dot"></div>
@@ -445,6 +463,108 @@
       </div>
 
     </main>
+  </div>
+
+  <!-- Interactive Cosmic Origins & Philosophy Modal -->
+  <div class="modal-backdrop" id="cosmologyBackdrop" onclick="closeCosmologyModal(event)">
+    <div class="modal-window" style="max-width: 960px; border-color: rgba(139, 92, 246, 0.35); box-shadow: 0 25px 60px -15px rgba(124, 58, 237, 0.25);" onclick="event.stopPropagation()">
+      <div class="modal-header" style="border-bottom-color: rgba(139, 92, 246, 0.2);">
+        <div>
+          <div class="modal-title" style="color: #e9d5ff; font-size: 20px; display: flex; align-items: center; gap: 10px;">
+            <span>🌌 Космическият Произход: От Квантовия Вакуум до Мислещия Човек</span>
+          </div>
+          <div style="font-size: 12px; color: #a78bfa; margin-top: 4px;">Философия, Квантова Гравитация и Изходът от Лабиринта на Ентропията</div>
+        </div>
+        <button class="modal-close" onclick="closeCosmologyModal()">Затвори (ESC)</button>
+      </div>
+
+      <div class="modal-body">
+        
+        <!-- Navigation Pills Inside Modal -->
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; background: rgba(0,0,0,0.3); padding: 4px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
+          <button class="seg-btn active" id="cTabBtn1" onclick="switchCosmoTab(1)">1. Преди Взрива (E = 0)</button>
+          <button class="seg-btn" id="cTabBtn2" onclick="switchCosmoTab(2)">2. Звездната Алхимия & Ядрата</button>
+          <button class="seg-btn" id="cTabBtn3" onclick="switchCosmoTab(3)">3. 4-те Модела за Първопричината</button>
+          <button class="seg-btn" id="cTabBtn4" onclick="switchCosmoTab(4)">4. Човекът и Ентропията</button>
+        </div>
+
+        <!-- TAB 1: Before Big Bang -->
+        <div id="cTab1" class="cosmo-tab-content">
+          <div class="evidence-block" style="border-color: rgba(139, 92, 246, 0.25);">
+            <div class="evidence-title" style="color: #c4b5fd; font-size: 15px;">Какво е било Преди Големия Взрив? (Вселената с Нулева Енергия)</div>
+            <p style="margin-top: 8px;">В квантовата физика „абсолютно нищо“ не съществува. Преди взрива е съществувал <strong>Квантов вакуум</strong> — първично енергийно поле (инфлатонно поле) с непрекъснати квантови флуктуации.</p>
+            
+            <div class="formula-box" style="color: #c4b5fd; border-color: rgba(139, 92, 246, 0.3);">
+              Обща Енергия на Вселената: E_total = E_материя (+) + E_гравитация (-) = 0
+            </div>
+            
+            <p><strong>Защо не е била нужна предварителна енергия за създаването на Вселената?</strong><br>
+            Материята и светлината носят положителна енергия (+), докато гравитационното привличане носи отрицателна енергия (-). Сборът им е <strong>точно 0</strong>. Това позволява на Вселената да възникне чрез <em>Квантово тунелиране от Небитието</em>: нулата се разделя на (+1) и (-1), без да нарушава законите за запазване на енергията.</p>
+          </div>
+        </div>
+
+        <!-- TAB 2: Supernova Alchemy & Iron Cores -->
+        <div id="cTab2" class="cosmo-tab-content" style="display: none;">
+          <div class="evidence-block" style="border-color: rgba(56, 189, 248, 0.25);">
+            <div class="evidence-title" style="color: var(--accent-cyan); font-size: 15px;">Как се раждат планети с тежки железни ядра? (Звездната Алхимия)</div>
+            <p style="margin-top: 8px;">След Големия взрив не е имало нито желязо, нито скали, нито силиций — само 75% Водород и 25% Хелий. За да се роди твърда планета като Земята или TRAPPIST-1e, е била нужна гигантска космическа преработка:</p>
+            
+            <div class="formula-box" style="color: var(--accent-cyan); border-color: rgba(56, 189, 248, 0.3);">
+              Термоядрен Синтез: Водород &rarr; Хелий &rarr; Въглерод &rarr; Кислород &rarr; Силиций &rarr; ЖЕЛЯЗО (Fe)
+            </div>
+
+            <p><strong>1. Експлозии на Свръхнови (Supernovae):</strong> Първите гигантски звезди изковават тежките елементи в ядрата си и при колапса си ги разпръскват в космоса като прахови облаци.<br>
+            <strong>2. Гравитационна Диференциация:</strong> Докато прото-планетата се образува от удари на скални тела при 2000°C, тежкото разтопено желязо (&rho; &approx; 8 g/cm&sup3;) потъва в центъра и образува <strong>магнитното ядро (геодинамо)</strong>, а по-леките силикати изплуват и образуват твърдата кора.<br>
+            <em>Без това магнитно ядро слънчевият вятър би отнесъл атмосферата и океаните за броени милиони години.</em></p>
+          </div>
+        </div>
+
+        <!-- TAB 3: 4 Models of First Cause -->
+        <div id="cTab3" class="cosmo-tab-content" style="display: none;">
+          <div class="evidence-block" style="border-color: rgba(16, 185, 129, 0.25);">
+            <div class="evidence-title" style="color: var(--accent-emerald); font-size: 15px;">Парадоксът на Първопричината: 4-те Научни Модела</div>
+            <p style="margin-top: 8px;">Ако А е създадено от Б, а Б от В — какво е създало началото? Ето четирите модела, които премахват нуждата от безкрайна верига:</p>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px;">
+              <div style="background: rgba(0,0,0,0.35); padding: 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.05);">
+                <strong style="color: #fff;">1. Безграничното Време (Хокинг-Хартъл):</strong>
+                <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">В сингулярността времето се заобля в пространство. Няма „преди“, точно както няма точка „по на север от Северния полюс“.</p>
+              </div>
+              <div style="background: rgba(0,0,0,0.35); padding: 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.05);">
+                <strong style="color: #fff;">2. Циклична Вселена (Роджър Пенроуз):</strong>
+                <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Когато след трилиони години цялата материя се разпадне на светлина (фотони), времето спира, а краят на вселената се превръща в Големия взрив на следващата.</p>
+              </div>
+              <div style="background: rgba(0,0,0,0.35); padding: 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.05);">
+                <strong style="color: #fff;">3. Участващата Вселена (Джон Уилър):</strong>
+                <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">В квантовата физика реалността се фиксира при наблюдение. Появата на Съзнанието в бъдещето колапсира квантовото минало на Вселената в самозатварящ се кръг.</p>
+              </div>
+              <div style="background: rgba(0,0,0,0.35); padding: 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.05);">
+                <strong style="color: #fff;">4. Математическа Неизбежност (Макс Тегмарк):</strong>
+                <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Законите на логиката (като 2+2=4) не се нуждаят от създател — те са вечни. Вселената е физическото проявление на една неизбежна математическа структура.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Humanity and Entropy -->
+        <div id="cTab4" class="cosmo-tab-content" style="display: none;">
+          <div class="evidence-block" style="border-color: rgba(245, 158, 11, 0.25);">
+            <div class="evidence-title" style="color: #fbbf24; font-size: 15px;">Човекът и Битката с Ентропията: „Изходът от Лабиринта“</div>
+            <p style="margin-top: 8px;">Вторият закон на термодинамиката гласи, че целият космос върви към хаос, разпад и топлинна смърт (ентропия). <strong>Единствената сила в познатата Вселена, която локално побеждава ентропията и създава висш ред, е Разумът и Животът.</strong></p>
+            
+            <div style="background: rgba(245, 158, 11, 0.08); border-left: 3px solid #fbbf24; padding: 12px 16px; margin: 12px 0; font-style: italic; color: #fde68a;">
+              „Ние сме начинът Вселената да опознае сама себе си. Всички атоми в нашите тела са изковани в ядрата на експлодирали звезди.“ — Карл Сейгън
+            </div>
+
+            <p><strong>Еволюционният преход:</strong><br>
+            &bull; <em>Молекула &rarr; Клетка &rarr; Органичен Разум (86 милиарда неврона) &rarr; Технологична Цивилизация.</em><br>
+            Човекът взима хаотични фотони от звездите и ги превръща в математически формули. Взима суров силиций и създава изчислителни невронни мрежи.<br>
+            <strong>Ако Вселената е лабиринт, съзнанието е механизмът, чрез който системата се събужда, за да потърси изход от собствената си ентропийна гибел.</strong></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
   </div>
 
   <!-- Scientific Evidence Modal -->
@@ -712,8 +832,31 @@
       document.getElementById("modalBackdrop").classList.remove("open");
     }
 
+    function openCosmologyModal() {
+      document.getElementById("cosmologyBackdrop").classList.add("open");
+    }
+
+    function closeCosmologyModal() {
+      document.getElementById("cosmologyBackdrop").classList.remove("open");
+    }
+
+    function switchCosmoTab(tabIndex) {
+      for (let i = 1; i <= 4; i++) {
+        const tab = document.getElementById("cTab" + i);
+        const btn = document.getElementById("cTabBtn" + i);
+        if (tab) tab.style.display = (i === tabIndex) ? "block" : "none";
+        if (btn) {
+          if (i === tabIndex) btn.classList.add("active");
+          else btn.classList.remove("active");
+        }
+      }
+    }
+
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeModal();
+      if (e.key === "Escape") {
+        closeModal();
+        closeCosmologyModal();
+      }
     });
 
     const stage = document.getElementById("stage");
