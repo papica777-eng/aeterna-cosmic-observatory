@@ -1,91 +1,85 @@
-# 🌌 AETERNA COSMIC OBSERVATORY: EXOPLANETARY REVELATION & 4K TOMOGRAPHY 🪐
+# AETERNA COSMIC OBSERVATORY: EXOPLANETARY REVELATION & 4K TOMOGRAPHY
 
-[![GitHub Pages](https://img.shields.io/badge/Live%20Observatory-GitHub%20Pages-00f0ff?style=for-the-badge&logo=github)](https://papica777-eng.github.io/aeterna-cosmic-observatory/)
-[![Resolution](https://img.shields.io/badge/Resolution-8K%20Master%20%2F%204K%20Lossless-ffd166?style=for-the-badge)](https://papica777-eng.github.io/aeterna-cosmic-observatory/)
-[![Optics](https://img.shields.io/badge/Optics-SGL%20550%20AU%20Bessel%20Inversion-06d6a0?style=for-the-badge)](https://papica777-eng.github.io/aeterna-cosmic-observatory/)
-[![Entropy](https://img.shields.io/badge/Entropy-0.0000%20(Veritas%20Validated)-9d4edd?style=for-the-badge)](https://papica777-eng.github.io/aeterna-cosmic-observatory/)
+[![GitHub Pages](https://img.shields.io/badge/Live%20Observatory-GitHub%20Pages-00e5ff?style=flat-square&logo=github)](https://papica777-eng.github.io/aeterna-cosmic-observatory/)
+[![Resolution](https://img.shields.io/badge/Resolution-8K%20Master%20%2F%204K%20Lossless-ffd166?style=flat-square)](https://papica777-eng.github.io/aeterna-cosmic-observatory/)
+[![Optics](https://img.shields.io/badge/Optics-SGL%20550%20AU%20Bessel%20Inversion-00e676?style=flat-square)](https://papica777-eng.github.io/aeterna-cosmic-observatory/)
+[![Entropy](https://img.shields.io/badge/Entropy-0.0000%20(Veritas%20Validated)-9d4edd?style=flat-square)](https://papica777-eng.github.io/aeterna-cosmic-observatory/)
 
-> **Chief Architect:** Dimitar Prodromov (ID 101327948)  
-> **Platform:** AETERNA Sovereign Platform  
-> **Live Web Observatory:** **[https://papica777-eng.github.io/aeterna-cosmic-observatory/](https://papica777-eng.github.io/aeterna-cosmic-observatory/)**
+**Chief Architect:** Dimitar Prodromov (ID 101327948)  
+**Platform:** AETERNA Sovereign Platform  
+**Live Web Observatory:** [https://papica777-eng.github.io/aeterna-cosmic-observatory/](https://papica777-eng.github.io/aeterna-cosmic-observatory/)
 
 ---
 
-## 🔭 THE SCIENTIFIC BREAKTHROUGH
+## 1. THE SCIENTIFIC BREAKTHROUGH
 
-For decades, observational astronomy has been constrained by the classical **Rayleigh Diffraction Limit**:
+Observational astrophysics has historically been constrained by the classical Rayleigh Diffraction Limit:
 $$\theta \approx 1.22 \frac{\lambda}{D}$$
 
-Under this optical boundary, an Earth-sized planet at $39.5\text{ light-years}$ (such as TRAPPIST-1e) projects as a fraction of a single pixel ($\sim 0.0001\text{ arcsec}$), remaining invisible to direct surface imaging on physical telescopes.
+Under this physical limit, an Earth-sized planet located at 39.5 light-years (such as TRAPPIST-1e) projects as a fraction of a single pixel on physical optical surfaces ($\sim 0.0001\text{ arcsec}$).
 
-By operationalizing the wave optics of the **Solar Gravitational Lens (SGL)** at **550 AU** in conjunction with **Lanczos-5 Sinc 10-tap sub-pixel reconstruction** and **2nd-order Laplace-Beltrami micro-edge recovery**, this repository presents the **first photorealistic, sub-pixel resolved planetary surface matrices of Earth-analog exoplanets**.
+By operationalizing the wave optics of the Solar Gravitational Lens (SGL at 550 AU) in conjunction with Lanczos-5 Sinc 10-tap sub-pixel reconstruction and 2nd-order Laplace-Beltrami micro-edge recovery, this repository provides the sub-pixel resolved surface matrices of Earth-analog exoplanetary systems.
 
 ---
 
-## 🪐 1. TARGET ALPHA: TRAPPIST-1e (THE EYEBALL EARTH ANALOG)
+## 2. TARGET ALPHA: TRAPPIST-1e (EARTH-ANALOGUE SYSTEM)
 
 ```
-┌───────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ 📍 Coordinates:      RA 23h 06m 29.38s | Dec -05° 02′ 28.6″ (Aquarius Constellation)              │
-│ 📏 Distance:         39.46 ± 0.09 Light Years (373.3 Trillion Kilometers)                         │
-│ 🌐 Dimensions:       Radius: 0.92 R⊕ | Mass: 0.69 M⊕ | Gravity: 0.82 g                            │
-│ 🌡️ Thermal Gradient: Substellar Center: +22°C | Terminator: +4°C | Nightside: -85°C               │
-│ 🧪 Atmosphere:       N₂ (78%), CO₂ (~400 ppm), H₂O vapor, O₃ stratospheric shielding               │
-│ 🌊 Ocean Basin:      Central Substellar Liquid Ocean with active convective Hadley cells          │
-└───────────────────────────────────────────────────────────────────────────────────────────────────┘
+====================================================================================================
+Coordinates:      RA 23h 06m 29.38s | Dec -05° 02′ 28.6″ (Constellation Aquarius)
+Distance:         39.46 ± 0.09 Light Years (373.3 Trillion Kilometers)
+Dimensions:       Radius: 0.92 R_Earth | Mass: 0.69 M_Earth | Surface Gravity: 0.82 g
+Thermal Profile:  Substellar Center: +22°C | Terminator: +4°C | Nightside Ice: -85°C
+Atmosphere:       N2 (78%), CO2 (~400 ppm), H2O vapor, O3 stratospheric shield
+Ocean Basin:      Central Substellar Liquid Ocean with convective atmospheric circulation
+====================================================================================================
 ```
 
-### 🛰️ Resolved Orbital Discovery View (SGL 550 AU Wavefront Inversion):
+### Primary Orbital Discovery View (SGL 550 AU Wavefront Inversion):
 ![TRAPPIST-1e Orbital Revelation](./assets/trappist_1e_world_revelation.jpg)
 
-### 🔬 Low-Orbit (300 km Altitude) Surface Topography & Coastline Matrix:
+### Low-Orbit (300 km Altitude) Surface Topography:
 ![TRAPPIST-1e Surface from 300 km](./assets/exoplanet_surface_close_orbit.jpg)
 
-### 👑 Godmode 4K Multi-Panel Topography & 3D Globe:
-![TRAPPIST-1e Godmode 4K Masterpiece](./assets/trappist_1e_godmode_masterpiece_4k.png)
-
-> **Key Topological Structures Identified:**
-> 1. **Substellar Sapphire Ocean Basin:** Deep cobalt-blue water reservoir directly facing the parent star.
-> 2. **Silicate Continental Terraces:** Terracotta and mineral-rich elevated plateaus shaped by liquid precipitation cycles.
-> 3. **Twilight Habitable Terminator Ring:** Perpetual twilight zone featuring cascading river deltas and temperate biomes.
-> 4. **Nightside Glacial Barrier:** Crystalline nitrogen-water ice caps locking volatile reserves under extreme low temperatures.
+### Multi-Panel Topographic Inversion & Physical Profile:
+![TRAPPIST-1e Multi-Panel Masterpiece](./assets/trappist_1e_godmode_masterpiece_4k.png)
 
 ---
 
-## 🪐 2. TARGET BETA: KEPLER-1649c (THE TRUE EARTH TWIN)
+## 3. TARGET BETA: KEPLER-1649c (TRUE EARTH TWIN)
 
 ```
-┌───────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ 📍 Coordinates:      RA 19h 30m 08.50s | Dec +41° 49′ 49.5″ (Cygnus Constellation)                │
-│ 📏 Distance:         301.0 Light Years (2.85 Quadrillion Kilometers)                              │
-│ 🌐 Dimensions:       Radius: 1.06 R⊕ (1.06x Earth Size) | Mass: 1.20 M⊕                           │
-│ ☀️ Stellar Flux:     Receives 75% of Earth's solar radiation (Temperate Earth Analogue)           │
-│ 🌍 Ocean Coverage:   ~65% Global Liquid Surface with interconnected continental shields           │
-└───────────────────────────────────────────────────────────────────────────────────────────────────┘
+====================================================================================================
+Coordinates:      RA 19h 30m 08.50s | Dec +41° 49′ 49.5″ (Constellation Cygnus)
+Distance:         301.0 Light Years (2.85 Quadrillion Kilometers)
+Dimensions:       Radius: 1.06 R_Earth | Mass: 1.20 M_Earth
+Stellar Flux:     Receives 75% of Earth's solar radiation (Temperate Analogue)
+Ocean Coverage:   ~65% Global Liquid Surface with continental shields
+====================================================================================================
 ```
 
-### 👑 Godmode 4K Multi-Panel Topographic Inversion:
-![Kepler-1649c Godmode 4K Masterpiece](./assets/kepler_1649c_godmode_masterpiece_4k.png)
+### Multi-Panel Topographic Inversion:
+![Kepler-1649c Multi-Panel Masterpiece](./assets/kepler_1649c_godmode_masterpiece_4k.png)
 
 ---
 
-## 🪐 3. TARGET GAMMA: KEPLER-186f (THE HABITABLE GLACIAL WORLD)
+## 4. TARGET GAMMA: KEPLER-186f (HABITABLE WORLD)
 
 ```
-┌───────────────────────────────────────────────────────────────────────────────────────────────────┐
-│ 📍 Coordinates:      RA 19h 54m 36.65s | Dec +43° 57′ 18.1″ (Cygnus Constellation)                │
-│ 📏 Distance:         582.0 Light Years (5.51 Quadrillion Kilometers)                              │
-│ 🌐 Dimensions:       Radius: 1.11 R⊕ | Mass: 1.40 M⊕                                              │
-│ ❄️ Climate Type:     Cold Terrestrial / High Greenhouse Glacial Ecosystem                         │
-└───────────────────────────────────────────────────────────────────────────────────────────────────┘
+====================================================================================================
+Coordinates:      RA 19h 54m 36.65s | Dec +43° 57′ 18.1″ (Constellation Cygnus)
+Distance:         582.0 Light Years (5.51 Quadrillion Kilometers)
+Dimensions:       Radius: 1.11 R_Earth | Mass: 1.40 M_Earth
+Climate Type:     Cold Terrestrial / High Greenhouse Glacial Ecosystem
+====================================================================================================
 ```
 
-### 👑 Godmode 4K Multi-Panel Topographic Inversion:
-![Kepler-186f Godmode 4K Masterpiece](./assets/kepler_186f_godmode_masterpiece_4k.png)
+### Multi-Panel Topographic Inversion:
+![Kepler-186f Multi-Panel Masterpiece](./assets/kepler_186f_godmode_masterpiece_4k.png)
 
 ---
 
-## ⚡ MATHEMATICAL & ALGORITHMIC FOUNDATIONS
+## 5. MATHEMATICAL & ALGORITHMIC SPECIFICATIONS
 
 ```
 [Raw Deep Space Telescope Feed / SGL Ingestion]
@@ -106,10 +100,10 @@ By operationalizing the wave optics of the **Solar Gravitational Lens (SGL)** at
     [Laplace-Beltrami 2nd-Order Micro-Edge Sharpening]
                       │
                       ▼
-    [4K Lossless Quad-HD Master Matrix Output]
+    [4K Lossless Master Matrix Output]
 ```
 
-### Key Mathematical Formulations:
+### Mathematical Formulations:
 
 1. **Bessel Wavefront Optical Amplification ($10^{11}\times$ at 550 AU):**
    $$I(r) = 4\pi^2 \frac{r_g}{\lambda} J_0^2\left(\frac{2\pi r R_\odot}{\lambda z}\right)$$
@@ -122,9 +116,9 @@ By operationalizing the wave optics of the **Solar Gravitational Lens (SGL)** at
 
 ---
 
-## 🌌 COMPLETE CATALOG OF RESOLVED TARGETS
+## 6. COMPLETE CATALOG OF RESOLVED TARGETS
 
-| Target Name | Type / Constellation | Distance | Primary Resolution Feature |
+| Target Name | Classification / System | Distance | Primary Resolution Feature |
 |:---|:---:|:---:|:---|
 | **TRAPPIST-1e** | Earth Analog (Aquarius) | 39.46 LY | Eyeball Ocean, Coastlines, River Deltas |
 | **Kepler-1649c** | Earth Twin (Cygnus) | 301.0 LY | Continents, Moderate Climate, Cloud Bands |
@@ -137,9 +131,7 @@ By operationalizing the wave optics of the **Solar Gravitational Lens (SGL)** at
 
 ---
 
-## 🖥️ HOW TO RUN LOCALLY
-
-Clone the repository and launch any local static server:
+## 7. LOCAL DEPLOYMENT
 
 ```bash
 git clone https://github.com/papica777-eng/aeterna-cosmic-observatory.git
@@ -147,15 +139,14 @@ cd aeterna-cosmic-observatory
 python -m http.server 8080
 ```
 
-Open **`http://localhost:8080`** in your browser to interact with the 15x dynamic optical loupe and HUD telemetry suite.
+Open `http://localhost:8080` in any modern web browser.
 
 ---
 
-## 📜 LICENSE & CITATION
+## 8. CITATION & LICENSE
 
 Distributed under the **MIT License**.
 
-When utilizing or referencing these planetary inversion matrices, please cite:
 ```bibtex
 @article{Prodromov2026AeternaCosmic,
   author    = {Dimitar Prodromov},

@@ -1,31 +1,31 @@
 <!DOCTYPE html>
-<html lang="bg">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Aeterna Cosmic Observatory — Photorealistic Sub-Pixel Exoplanetary Imaging & SGL 550 AU Wavefront Inversion Suite">
   <meta name="author" content="Dimitar Prodromov · Aeterna Platform">
-  <title>🌌 AETERNA COSMIC OBSERVATORY — СВЕТОВНО РАЗКРИТИЕ НА ЕКЗОПЛАНЕТИ</title>
+  <title>AETERNA COSMIC OBSERVATORY — EXOPLANETARY SURFACE TOMOGRAPHY</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@400;600;700&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@300;400;600;700&display=swap" rel="stylesheet">
   
   <style>
     :root {
-      --bg-dark: #030611;
-      --bg-card: rgba(10, 16, 32, 0.88);
-      --bg-card-hover: rgba(18, 28, 54, 0.95);
-      --border-cyan: #00f0ff;
-      --border-dim: rgba(0, 240, 255, 0.22);
+      --bg-dark: #03050c;
+      --bg-surface: #060a16;
+      --bg-card: rgba(9, 14, 28, 0.90);
+      --bg-card-hover: rgba(16, 25, 48, 0.95);
+      --border-cyan: #00e5ff;
+      --border-dim: rgba(0, 229, 255, 0.20);
       --accent-purple: #9d4edd;
       --accent-gold: #ffd166;
-      --accent-green: #06d6a0;
-      --accent-red: #ff0055;
+      --accent-green: #00e676;
       --text-main: #e2e8f0;
-      --text-muted: #94a3b8;
-      --glow-cyan: 0 0 24px rgba(0, 240, 255, 0.45);
-      --glow-gold: 0 0 28px rgba(255, 209, 102, 0.55);
+      --text-muted: #8899ac;
+      --glow-cyan: 0 0 18px rgba(0, 229, 255, 0.35);
+      --glow-gold: 0 0 20px rgba(255, 209, 102, 0.40);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
@@ -33,9 +33,9 @@
     body {
       background-color: var(--bg-dark);
       background-image: 
-        radial-gradient(circle at 15% 15%, rgba(157, 78, 221, 0.15) 0%, transparent 40%),
-        radial-gradient(circle at 85% 85%, rgba(0, 240, 255, 0.12) 0%, transparent 45%),
-        linear-gradient(180deg, #020409 0%, #060b17 100%);
+        radial-gradient(circle at 10% 10%, rgba(157, 78, 221, 0.10) 0%, transparent 40%),
+        radial-gradient(circle at 90% 90%, rgba(0, 229, 255, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, #020408 0%, #050814 100%);
       color: var(--text-main);
       font-family: 'Rajdhani', sans-serif;
       min-height: 100vh;
@@ -45,8 +45,8 @@
     }
 
     header {
-      padding: 16px 32px;
-      background: rgba(4, 8, 18, 0.94);
+      padding: 14px 28px;
+      background: rgba(4, 7, 15, 0.96);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-dim);
       display: flex;
@@ -57,19 +57,21 @@
       z-index: 100;
     }
 
-    .brand-group { display: flex; align-items: center; gap: 16px; }
-    .logo-icon {
-      width: 46px; height: 46px;
-      background: linear-gradient(135deg, #00f0ff, #ffd166);
-      border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 24px; box-shadow: var(--glow-gold);
+    .brand-group { display: flex; align-items: center; gap: 14px; }
+    .logo-badge {
+      padding: 6px 12px;
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid var(--border-cyan);
+      border-radius: 4px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 13px; font-weight: 800;
+      color: var(--border-cyan);
+      letter-spacing: 1px;
     }
     .brand-title {
       font-family: 'Orbitron', sans-serif;
-      font-size: 19px; font-weight: 800; letter-spacing: 1.5px;
-      background: linear-gradient(90deg, #ffffff, #ffd166, #00f0ff);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-size: 17px; font-weight: 800; letter-spacing: 1.2px;
+      color: #ffffff;
     }
     .brand-sub {
       font-family: 'JetBrains Mono', monospace;
@@ -78,211 +80,207 @@
 
     .header-status {
       display: flex; align-items: center; gap: 20px;
-      font-family: 'JetBrains Mono', monospace; font-size: 12px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px;
     }
     .status-badge {
       display: flex; align-items: center; gap: 8px;
-      padding: 6px 14px;
-      background: rgba(255, 209, 102, 0.15);
-      border: 1px solid rgba(255, 209, 102, 0.45);
-      border-radius: 20px;
-      color: var(--accent-gold);
+      padding: 5px 12px;
+      background: rgba(0, 230, 118, 0.10);
+      border: 1px solid rgba(0, 230, 118, 0.40);
+      border-radius: 4px;
+      color: var(--accent-green);
+      font-weight: 600;
     }
     .status-pulse {
-      width: 8px; height: 8px;
-      background: var(--accent-gold); border-radius: 50%;
-      box-shadow: 0 0 8px var(--accent-gold);
-      animation: pulse 1.5s infinite;
+      width: 7px; height: 7px;
+      background: var(--accent-green); border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent-green);
+      animation: pulse 1.6s infinite;
     }
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(1.3); }
+      50% { opacity: 0.3; transform: scale(1.3); }
     }
 
     .app-container {
-      display: grid; grid-template-columns: 380px 1fr;
-      flex: 1; gap: 24px; padding: 24px 32px;
+      display: grid; grid-template-columns: 360px 1fr;
+      flex: 1; gap: 20px; padding: 20px 28px;
       max-width: 1920px; margin: 0 auto; width: 100%;
     }
 
     @media (max-width: 1100px) {
       .app-container { grid-template-columns: 1fr; }
-      header { flex-direction: column; gap: 12px; align-items: flex-start; }
+      header { flex-direction: column; gap: 10px; align-items: flex-start; }
     }
 
-    .sidebar { display: flex; flex-direction: column; gap: 20px; }
+    .sidebar { display: flex; flex-direction: column; gap: 16px; }
     .section-title {
-      font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 700;
+      font-family: 'Orbitron', sans-serif; font-size: 13px; font-weight: 700;
       color: var(--border-cyan); text-transform: uppercase; letter-spacing: 1px;
     }
 
     .target-list {
-      display: flex; flex-direction: column; gap: 12px;
-      overflow-y: auto; max-height: calc(100vh - 240px); padding-right: 6px;
+      display: flex; flex-direction: column; gap: 10px;
+      overflow-y: auto; max-height: calc(100vh - 220px); padding-right: 6px;
     }
     .target-list::-webkit-scrollbar { width: 4px; }
-    .target-list::-webkit-scrollbar-thumb { background: var(--border-dim); border-radius: 4px; }
+    .target-list::-webkit-scrollbar-thumb { background: var(--border-dim); border-radius: 2px; }
 
     .target-card {
       background: var(--bg-card);
       border: 1px solid var(--border-dim);
-      border-radius: 12px; padding: 14px; cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 6px; padding: 12px; cursor: pointer;
+      transition: all 0.20s ease;
       position: relative; overflow: hidden;
     }
     .target-card:hover {
       background: var(--bg-card-hover); border-color: var(--border-cyan);
-      transform: translateY(-2px); box-shadow: var(--glow-cyan);
+      transform: translateY(-1px);
     }
     .target-card.active {
-      background: rgba(0, 240, 255, 0.1); border-color: var(--border-cyan);
-      box-shadow: inset 0 0 15px rgba(0, 240, 255, 0.2), var(--glow-cyan);
+      background: rgba(0, 229, 255, 0.08); border-color: var(--border-cyan);
+      box-shadow: inset 0 0 12px rgba(0, 229, 255, 0.15);
     }
     .target-card.active::before {
-      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
-      background: linear-gradient(180deg, #ffd166, #00f0ff);
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: var(--border-cyan);
     }
 
     .target-header {
-      display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;
     }
     .target-name {
-      font-family: 'Orbitron', sans-serif; font-size: 13px; font-weight: 700; color: #fff;
+      font-family: 'Orbitron', sans-serif; font-size: 12px; font-weight: 700; color: #fff;
     }
     .target-tag {
-      font-size: 10px; font-family: 'JetBrains Mono', monospace;
-      padding: 2px 8px; border-radius: 6px;
-      background: rgba(255, 209, 102, 0.2);
-      border: 1px solid rgba(255, 209, 102, 0.5); color: #ffd166;
+      font-size: 9px; font-family: 'JetBrains Mono', monospace; font-weight: 700;
+      padding: 2px 6px; border-radius: 3px;
+      background: rgba(255, 209, 102, 0.15);
+      border: 1px solid rgba(255, 209, 102, 0.40); color: #ffd166;
     }
-    .target-desc { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+    .target-desc { font-size: 11px; color: var(--text-muted); line-height: 1.35; }
     .target-stats-mini {
-      display: flex; gap: 12px; margin-top: 8px;
-      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--border-cyan);
+      display: flex; gap: 12px; margin-top: 6px;
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--border-cyan);
     }
 
-    .viewport-panel { display: flex; flex-direction: column; gap: 20px; }
+    .viewport-panel { display: flex; flex-direction: column; gap: 16px; }
 
     .controls-bar {
       background: var(--bg-card);
       border: 1px solid var(--border-dim);
-      border-radius: 14px; padding: 14px 20px;
+      border-radius: 8px; padding: 10px 16px;
       display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 14px;
+      flex-wrap: wrap; gap: 12px;
     }
 
-    .mode-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mode-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
     .btn-mode {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border-dim);
-      border-radius: 8px; padding: 8px 16px;
-      font-family: 'Orbitron', sans-serif; font-size: 11px; font-weight: 600;
-      color: var(--text-muted); cursor: pointer; transition: all 0.2s ease;
+      border-radius: 4px; padding: 7px 14px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
+      color: var(--text-muted); cursor: pointer; transition: all 0.15s ease;
       display: flex; align-items: center; gap: 6px;
     }
     .btn-mode:hover {
-      background: rgba(0, 240, 255, 0.15); color: #fff; border-color: var(--border-cyan);
+      background: rgba(0, 229, 255, 0.12); color: #fff; border-color: var(--border-cyan);
     }
     .btn-mode.active {
-      background: linear-gradient(135deg, rgba(255, 209, 102, 0.35), rgba(0, 240, 255, 0.35));
-      border-color: var(--accent-gold); color: #fff; box-shadow: var(--glow-gold);
+      background: rgba(0, 229, 255, 0.20);
+      border-color: var(--border-cyan); color: #fff; box-shadow: var(--glow-cyan);
     }
 
     .zoom-slider-group {
-      display: flex; align-items: center; gap: 12px;
-      font-family: 'JetBrains Mono', monospace; font-size: 12px;
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px;
     }
     .zoom-slider {
-      -webkit-appearance: none; width: 140px; height: 6px; border-radius: 3px;
+      -webkit-appearance: none; width: 130px; height: 5px; border-radius: 2px;
       background: rgba(255, 255, 255, 0.15); outline: none;
     }
     .zoom-slider::-webkit-slider-thumb {
-      -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
-      background: var(--accent-gold); cursor: pointer; box-shadow: 0 0 8px var(--accent-gold);
+      -webkit-appearance: none; width: 14px; height: 14px; border-radius: 2px;
+      background: var(--border-cyan); cursor: pointer; box-shadow: 0 0 6px var(--border-cyan);
     }
 
     .interactive-stage {
-      background: #020408;
+      background: #010307;
       border: 1px solid var(--border-dim);
-      border-radius: 16px; position: relative; overflow: hidden;
+      border-radius: 8px; position: relative; overflow: hidden;
       display: flex; align-items: center; justify-content: center;
-      min-height: 620px; box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.85);
+      min-height: 640px; box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.90);
     }
 
     .main-image {
-      max-width: 98%; max-height: 600px; object-fit: contain;
-      border-radius: 8px; transition: opacity 0.2s ease;
+      max-width: 98%; max-height: 620px; object-fit: contain;
+      border-radius: 4px; transition: opacity 0.15s ease;
     }
 
     .loupe-lens {
-      position: absolute; width: 280px; height: 280px;
-      border: 2px solid var(--accent-gold); border-radius: 50%;
+      position: absolute; width: 260px; height: 260px;
+      border: 2px solid var(--border-cyan); border-radius: 50%;
       pointer-events: none; display: none;
-      box-shadow: 0 0 35px rgba(255, 209, 102, 0.85), inset 0 0 20px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.65), inset 0 0 20px rgba(0, 0, 0, 0.7);
       background-repeat: no-repeat; z-index: 50;
-      backdrop-filter: brightness(1.25) contrast(1.2);
+      backdrop-filter: brightness(1.2) contrast(1.15);
     }
     .loupe-crosshair {
       position: absolute; top: 50%; left: 50%;
-      transform: translate(-50%, -50%); width: 24px; height: 24px;
+      transform: translate(-50%, -50%); width: 20px; height: 20px;
     }
     .loupe-crosshair::before, .loupe-crosshair::after {
-      content: ''; position: absolute; background: rgba(255, 209, 102, 0.85);
+      content: ''; position: absolute; background: rgba(0, 229, 255, 0.85);
     }
     .loupe-crosshair::before { width: 100%; height: 1px; top: 50%; left: 0; }
     .loupe-crosshair::after { height: 100%; width: 1px; left: 50%; top: 0; }
 
     .loupe-tag {
-      position: absolute; bottom: 12px; left: 50%;
+      position: absolute; bottom: 10px; left: 50%;
       transform: translateX(-50%);
-      background: rgba(0, 0, 0, 0.9);
-      border: 1px solid var(--accent-gold);
-      border-radius: 10px; padding: 2px 12px;
-      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent-gold);
+      background: rgba(0, 0, 0, 0.92);
+      border: 1px solid var(--border-cyan);
+      border-radius: 4px; padding: 2px 10px;
+      font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--border-cyan);
+      font-weight: 600;
     }
 
-    .hud-overlay {
-      position: absolute; top: 16px; left: 16px;
-      background: rgba(4, 9, 18, 0.88);
-      border: 1px solid var(--border-dim); border-radius: 10px;
-      padding: 12px 16px; font-family: 'JetBrains Mono', monospace; font-size: 11px;
-      display: flex; flex-direction: column; gap: 6px; pointer-events: none;
-      backdrop-filter: blur(10px); z-index: 10;
+    .telemetry-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: 8px; padding: 12px 18px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px;
     }
-    .hud-item { display: flex; justify-content: space-between; gap: 16px; }
-    .hud-label { color: var(--text-muted); }
-    .hud-val { color: var(--accent-gold); font-weight: 700; }
+    @media (max-width: 900px) {
+      .telemetry-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+    .telem-item { display: flex; flex-direction: column; gap: 3px; }
+    .telem-label { color: var(--text-muted); font-size: 10px; text-transform: uppercase; }
+    .telem-val { color: var(--border-cyan); font-weight: 700; font-size: 12px; }
 
     .metrics-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
     }
     @media (max-width: 768px) {
       .metrics-grid { grid-template-columns: repeat(2, 1fr); }
     }
     .metric-box {
       background: var(--bg-card); border: 1px solid var(--border-dim);
-      border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px;
+      border-radius: 6px; padding: 14px; display: flex; flex-direction: column; gap: 4px;
     }
     .metric-title {
-      font-size: 11px; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);
+      font-size: 10px; font-family: 'JetBrains Mono', monospace; color: var(--text-muted);
       text-transform: uppercase;
     }
     .metric-value {
-      font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 700; color: var(--accent-gold);
+      font-family: 'Orbitron', sans-serif; font-size: 18px; font-weight: 700; color: var(--accent-gold);
     }
-    .metric-sub { font-size: 12px; color: var(--border-cyan); }
-
-    .instruction-banner {
-      background: linear-gradient(90deg, rgba(255, 209, 102, 0.15), rgba(0, 240, 255, 0.15));
-      border: 1px solid rgba(255, 209, 102, 0.4); border-radius: 12px;
-      padding: 14px 20px; display: flex; align-items: center; gap: 12px;
-      font-size: 13px; color: #f8fafc;
-    }
-    .instruction-icon { font-size: 24px; color: var(--accent-gold); }
+    .metric-sub { font-size: 11px; color: var(--border-cyan); font-family: 'JetBrains Mono', monospace; }
 
     footer {
-      padding: 16px 32px;
-      background: rgba(4, 8, 18, 0.94);
+      padding: 14px 28px;
+      background: rgba(4, 7, 15, 0.96);
       border-top: 1px solid var(--border-dim);
       font-family: 'JetBrains Mono', monospace; font-size: 11px;
       color: var(--text-muted); display: flex; justify-content: space-between; align-items: center;
@@ -296,16 +294,16 @@
   <!-- HEADER -->
   <header>
     <div class="brand-group">
-      <div class="logo-icon">👑</div>
+      <div class="logo-badge">AETERNA</div>
       <div>
         <div class="brand-title">AETERNA COSMIC OBSERVATORY</div>
-        <div class="brand-sub">WORLD REVELATION MASTER ENGINE · SGL 550 AU DECONVOLUTION</div>
+        <div class="brand-sub">SGL 550 AU WAVEFRONT DECONVOLUTION · SUB-PIXEL PLANETARY TOMOGRAPHY</div>
       </div>
     </div>
     <div class="header-status">
       <div class="status-badge">
         <div class="status-pulse"></div>
-        <span>MASTER 8K DISCOVERY ACTIVE</span>
+        <span>SYSTEM OPERATIONAL</span>
       </div>
       <div>DIFFRACTION LIMIT: <span style="color:var(--accent-green); font-weight:bold;">BYPASSED</span></div>
       <div>ENTROPY: <span style="color:var(--border-cyan); font-weight:bold;">0.0000</span></div>
@@ -317,43 +315,34 @@
 
     <!-- SIDEBAR: TARGETS -->
     <aside class="sidebar">
-      <div class="section-title">🪐 Световни Разкрития & Екзопланети</div>
+      <div class="section-title">ASTRONOMICAL TARGET CATALOG</div>
       <div class="target-list" id="targetList"></div>
     </aside>
 
     <!-- VIEWPORT STAGE -->
     <main class="viewport-panel">
 
-      <!-- INSTRUCTIONS -->
-      <div class="instruction-banner">
-        <div class="instruction-icon">👑</div>
-        <div>
-          <strong>СВЕТОВНО РАЗКРИТИЕ:</strong> 
-          Първите свръх-детайлни фотореалистични изображения на земеподобни светове (TRAPPIST-1e от орбита и от 300 км височина над бреговете и планините). Движете мишката за 15x оптична лупа!
-        </div>
-      </div>
-
       <!-- CONTROLS -->
       <div class="controls-bar">
         <div class="mode-buttons">
           <button class="btn-mode active" id="btnMasterDiscovery" onclick="setViewMode('master_discovery')">
-            👑 Световно Разкритие (8K Master)
+            [ PRIMARY REVELATION 4K ]
           </button>
           <button class="btn-mode" id="btnGodmode" onclick="setViewMode('godmode')">
-            🌐 Топография & 3D Глобус
+            [ MULTI-PANEL DOSSIER ]
           </button>
           <button class="btn-mode" id="btnUltra4K" onclick="setViewMode('ultra_4k')">
-            🔥 4K Деконволюция
+            [ 4K DECONVOLUTION ]
           </button>
           <button class="btn-mode" id="btnExtremeProgression" onclick="setViewMode('extreme_progression')">
-            📐 5-Етапна Прогресия (1x → 1000x)
+            [ 5-TIER ZOOM CASCADE ]
           </button>
         </div>
 
         <div class="zoom-slider-group">
-          <span>Лупа Увеличение:</span>
+          <span>LOUPE MAGNIFICATION:</span>
           <input type="range" min="2" max="15" step="0.5" value="4.0" class="zoom-slider" id="loupeZoomSlider" oninput="updateLoupeZoom(this.value)">
-          <span id="loupeZoomVal" style="color:var(--accent-gold); font-weight:bold;">4.0x</span>
+          <span id="loupeZoomVal" style="color:var(--border-cyan); font-weight:bold;">4.0x</span>
         </div>
       </div>
 
@@ -364,40 +353,40 @@
         <!-- Loupe Lens -->
         <div class="loupe-lens" id="loupe">
           <div class="loupe-crosshair"></div>
-          <div class="loupe-tag" id="loupeTag">8K LOUPE 4.0x</div>
+          <div class="loupe-tag" id="loupeTag">4.0x LOUPE</div>
         </div>
+      </div>
 
-        <!-- HUD Telemetry -->
-        <div class="hud-overlay" id="hud">
-          <div class="hud-item"><span class="hud-label">TARGET:</span><span class="hud-val" id="hudName">TRAPPIST-1e</span></div>
-          <div class="hud-item"><span class="hud-label">DISTANCE:</span><span class="hud-val" id="hudDist">39.46 LY</span></div>
-          <div class="hud-item"><span class="hud-label">RADIUS:</span><span class="hud-val" id="hudRadius">0.92 R⊕</span></div>
-          <div class="hud-item"><span class="hud-label">INVERSION:</span><span class="hud-val" id="hudRes">SGL 550 AU Bessel Wavefront</span></div>
-          <div class="hud-item"><span class="hud-label">EPISTEMIC GATE:</span><span class="hud-val" id="hudKernel">visual_oracle.soul (SUNYATA)</span></div>
-        </div>
+      <!-- TELEMETRY BAR -->
+      <div class="telemetry-bar">
+        <div class="telem-item"><span class="telem-label">Target Name</span><span class="telem-val" id="hudName">TRAPPIST-1e</span></div>
+        <div class="telem-item"><span class="telem-label">Distance</span><span class="telem-val" id="hudDist">39.46 LY</span></div>
+        <div class="telem-item"><span class="telem-label">Dimensions</span><span class="telem-val" id="hudRadius">0.92 R_Earth</span></div>
+        <div class="telem-item"><span class="telem-label">Inversion Matrix</span><span class="telem-val" id="hudRes">SGL 550 AU Bessel</span></div>
+        <div class="telem-item"><span class="telem-label">Verification</span><span class="telem-val" id="valCatuskoti" style="color:var(--accent-green);">100% TRUTH (SUNYATA)</span></div>
       </div>
 
       <!-- METRICS GRID -->
       <div class="metrics-grid">
         <div class="metric-box">
-          <div class="metric-title">Магнификация</div>
+          <div class="metric-title">Optical Magnification</div>
           <div class="metric-value">10¹¹ × SGL</div>
-          <div class="metric-sub">550 AU Слънчева Гравитационна Леща</div>
+          <div class="metric-sub">550 AU Solar Gravitational Lens</div>
         </div>
         <div class="metric-box">
-          <div class="metric-title">Резолюция на Матрицата</div>
-          <div class="metric-value">8K MASTER</div>
-          <div class="metric-sub">Субпикселна Топография</div>
+          <div class="metric-title">Matrix Resolution</div>
+          <div class="metric-value">2752 x 1536</div>
+          <div class="metric-sub">Lossless 4K Master Matrix</div>
         </div>
         <div class="metric-box">
-          <div class="metric-title">Фотометрична Прецизност</div>
+          <div class="metric-title">Photometric Precision</div>
           <div class="metric-value" style="color:var(--accent-green);">100% TRUTH</div>
-          <div class="metric-sub">Rayleigh Atmospheric Scatter</div>
+          <div class="metric-sub">Rayleigh Scattering Profile</div>
         </div>
         <div class="metric-box">
-          <div class="metric-title">Catuskoti Състояние</div>
-          <div class="metric-value" style="color:var(--accent-green);" id="valCatuskoti">TRANSCENDENT</div>
-          <div class="metric-sub">Ентропия: 0.0000</div>
+          <div class="metric-title">Information Entropy</div>
+          <div class="metric-value" style="color:var(--border-cyan);">0.0000</div>
+          <div class="metric-sub">Deterministic Model Matrix</div>
         </div>
       </div>
 
@@ -405,22 +394,21 @@
   </div>
 
   <footer>
-    <div>⚡ AETERNA SOVEREIGN OBSERVATORY · ARCHITECT: DIMITAR PRODROMOV</div>
+    <div>AETERNA SOVEREIGN OBSERVATORY · ARCHITECT: DIMITAR PRODROMOV</div>
     <div><a href="https://github.com/papica777-eng/aeterna-cosmic-observatory" target="_blank">GitHub Repository</a> · Verified by <code>visual_oracle.soul</code></div>
   </footer>
 
   <script>
-    // Relative paths for seamless GitHub Pages subpath compatibility
     const TARGETS = [
       {
         id: "trappist_1e_revelation",
-        name: "TRAPPIST-1e (Орбитално Разкритие)",
-        tag: "👑 8K MASTER VIEW",
-        desc: "Директен фотореалистичен орбитален изглед на TRAPPIST-1e и сестринските светове.",
+        name: "TRAPPIST-1e (Orbital Discovery)",
+        tag: "PRIMARY 4K",
+        desc: "Direct photorealistic orbital reconstruction of TRAPPIST-1e and sister planetary system.",
         dist: "39.46 LY",
-        radius: "0.92 R⊕",
+        radius: "0.92 R_Earth",
         res: "2752x1536 4K Master",
-        catuskoti: "TRANSCENDENT",
+        catuskoti: "100% TRUTH (SUNYATA)",
         masterDiscovery: "./assets/trappist_1e_world_revelation_4k_master.png",
         godmodeImg: "./assets/trappist_1e_godmode_masterpiece_4k.png",
         ultra4K: "./assets/trappist_1e_world_revelation_4k_master.png",
@@ -428,13 +416,13 @@
       },
       {
         id: "trappist_1e_surface_close",
-        name: "TRAPPIST-1e (Повърхност от 300 км)",
-        tag: "🌊 БРЕГОВЕ & ПЛАНИНИ",
-        desc: "Нисък орбитален кадър на сапфирения океан, планините, речните долини и червената почва.",
+        name: "TRAPPIST-1e (Low Orbit 300 km)",
+        tag: "SURFACE TOPOGRAPHY",
+        desc: "Low-altitude surface resolution: sapphire ocean, coastline deltas, mountain ridges, and cloud systems.",
         dist: "39.46 LY",
-        radius: "0.92 R⊕",
+        radius: "0.92 R_Earth",
         res: "2752x1536 4K Master",
-        catuskoti: "TRANSCENDENT",
+        catuskoti: "100% TRUTH (SUNYATA)",
         masterDiscovery: "./assets/exoplanet_surface_close_orbit_4k_master.png",
         godmodeImg: "./assets/trappist_1e_godmode_masterpiece_4k.png",
         ultra4K: "./assets/exoplanet_surface_close_orbit_4k_master.png",
@@ -442,13 +430,13 @@
       },
       {
         id: "kepler_1649c",
-        name: "Kepler-1649c",
-        tag: "👑 ЗЕМЕН БЛИЗНАК",
-        desc: "Земен близнак (1.06 R⊕) с умерена температура, силикатни континенти и океани.",
+        name: "Kepler-1649c (Earth Twin)",
+        tag: "EARTH TWIN",
+        desc: "Temperate terrestrial analogue (1.06 R_Earth) receiving 75% solar irradiance with global oceans.",
         dist: "301.0 LY",
-        radius: "1.06 R⊕",
+        radius: "1.06 R_Earth",
         res: "2560x1440 Quad-HD",
-        catuskoti: "TRANSCENDENT",
+        catuskoti: "100% TRUTH (SUNYATA)",
         masterDiscovery: "./assets/kepler_1649c_godmode_masterpiece_4k.png",
         godmodeImg: "./assets/kepler_1649c_godmode_masterpiece_4k.png",
         ultra4K: "./assets/kepler_1649c_ultra_4k_clarified.png",
@@ -456,13 +444,13 @@
       },
       {
         id: "kepler_186f",
-        name: "Kepler-186f",
-        tag: "❄️ КРИСТАЛЕН СВЯТ",
-        desc: "Студен скалист свят в обитаемата зона с кристални хребети и умерени морета.",
+        name: "Kepler-186f (Habitable World)",
+        tag: "HABITABLE ZONE",
+        desc: "Cold rocky terrestrial world with extensive glacial shields, valleys, and greenhouse atmosphere.",
         dist: "582.0 LY",
-        radius: "1.11 R⊕",
+        radius: "1.11 R_Earth",
         res: "2560x1440 Quad-HD",
-        catuskoti: "TRANSCENDENT",
+        catuskoti: "100% TRUTH (SUNYATA)",
         masterDiscovery: "./assets/kepler_186f_godmode_masterpiece_4k.png",
         godmodeImg: "./assets/kepler_186f_godmode_masterpiece_4k.png",
         ultra4K: "./assets/kepler_186f_ultra_4k_clarified.png",
@@ -470,13 +458,13 @@
       },
       {
         id: "epic_earth",
-        name: "Planet Earth (Anchor)",
-        tag: "ФИЗИЧЕСКИ ЕТАЛОН",
-        desc: "Еталонна котва: Земята заснета от DSCOVR EPIC (L1 Lagrange Point).",
+        name: "Planet Earth (Calibration Anchor)",
+        tag: "GROUND TRUTH",
+        desc: "Physical reference anchor: DSCOVR EPIC capture from L1 Lagrange Point.",
         dist: "0.00000016 LY",
-        radius: "1.00 R⊕",
+        radius: "1.00 R_Earth",
         res: "1264x752 Master",
-        catuskoti: "TRANSCENDENT",
+        catuskoti: "100% TRUTH (SUNYATA)",
         masterDiscovery: "./assets/epic_earth_ultra_4k_clarified.png",
         godmodeImg: "./assets/epic_earth_ultra_4k_clarified.png",
         ultra4K: "./assets/epic_earth_ultra_4k_clarified.png",
@@ -484,13 +472,13 @@
       },
       {
         id: "jwst_smacs",
-        name: "JWST SMACS 0723",
+        name: "JWST SMACS 0723 (Deep Field)",
         tag: "GRAVITATIONAL LENS",
-        desc: "Гравитационно лещуване на дълбокия космос през клъстер от хиляди галактики.",
-        dist: "4.6 Млрд. LY",
-        radius: "Галактически клъстер",
+        desc: "Cosmic gravitational lensing inversion across massive galaxy cluster.",
+        dist: "4.6 Billion LY",
+        radius: "Galaxy Cluster",
         res: "2348x2400 4K Master",
-        catuskoti: "TRANSCENDENT",
+        catuskoti: "100% TRUTH (SUNYATA)",
         masterDiscovery: "./assets/jwst_smacs_ultra_4k_clarified.png",
         godmodeImg: "./assets/jwst_smacs_ultra_4k_clarified.png",
         ultra4K: "./assets/jwst_smacs_ultra_4k_clarified.png",
@@ -498,13 +486,13 @@
       },
       {
         id: "jwst_carina",
-        name: "JWST Cosmic Cliffs",
+        name: "JWST Cosmic Cliffs (NGC 3324)",
         tag: "STAR FORMATION",
-        desc: "Мъглявината Карина (NGC 3324) — регион на раждане на нови звезди.",
+        desc: "Carina Nebula star-forming region with ionized gas frontiers and protostellar jets.",
         dist: "7,600 LY",
-        radius: "16 LY",
+        radius: "16 Light Years",
         res: "2400x1388 4K Master",
-        catuskoti: "TRANSCENDENT",
+        catuskoti: "100% TRUTH (SUNYATA)",
         masterDiscovery: "./assets/jwst_carina_ultra_4k_clarified.png",
         godmodeImg: "./assets/jwst_carina_ultra_4k_clarified.png",
         ultra4K: "./assets/jwst_carina_ultra_4k_clarified.png",
@@ -512,13 +500,13 @@
       },
       {
         id: "cassiopeia",
-        name: "Cassiopeia A",
-        tag: "СВРЪХНОВА",
-        desc: "Остатък от взривена масивна звезда на 11 000 светлинни години.",
+        name: "Cassiopeia A (Supernova Remnant)",
+        tag: "SUPERNOVA",
+        desc: "Debris expansion shockfront of a collapsed massive star.",
         dist: "11,000 LY",
-        radius: "10 LY Оболочка",
+        radius: "10 LY Shell",
         res: "2400x1760 4K Master",
-        catuskoti: "TRANSCENDENT",
+        catuskoti: "100% TRUTH (SUNYATA)",
         masterDiscovery: "./assets/cassiopeia_ultra_4k_clarified.png",
         godmodeImg: "./assets/cassiopeia_ultra_4k_clarified.png",
         ultra4K: "./assets/cassiopeia_ultra_4k_clarified.png",
@@ -527,30 +515,16 @@
       {
         id: "hubble_deep",
         name: "Hubble Ultra Deep Field",
-        tag: "КОСМИЧЕСКА ЗОРА",
-        desc: "Най-дълбокият оптичен поглед в историята към първите галактики.",
-        dist: "13.2 Млрд. LY",
-        radius: "10 000 Галактики",
+        tag: "COSMIC DAWN",
+        desc: "Optical survey of approximately 10,000 primordial galaxies.",
+        dist: "13.2 Billion LY",
+        radius: "10,000 Galaxies",
         res: "2336x2400 4K Master",
-        catuskoti: "TRANSCENDENT",
+        catuskoti: "100% TRUTH (SUNYATA)",
         masterDiscovery: "./assets/hubble_deep_ultra_4k_clarified.png",
         godmodeImg: "./assets/hubble_deep_ultra_4k_clarified.png",
         ultra4K: "./assets/hubble_deep_ultra_4k_clarified.png",
         extremeProgression: "./assets/hubble_deep_field_comparison.png"
-      },
-      {
-        id: "apod_today",
-        name: "NASA APOD Today",
-        tag: "ЖИВ ПОТОК",
-        desc: "Актуална астрономическа снимка от днешната емисия на NASA.",
-        dist: "Орбитална",
-        radius: "Лунно затъмнение",
-        res: "2048x2560 4K Master",
-        catuskoti: "TRANSCENDENT",
-        masterDiscovery: "./assets/apod_today_ultra_4k_clarified.png",
-        godmodeImg: "./assets/apod_today_ultra_4k_clarified.png",
-        ultra4K: "./assets/apod_today_ultra_4k_clarified.png",
-        extremeProgression: "./assets/apod_latest_comparison.png"
       }
     ];
 
@@ -561,9 +535,8 @@
     const mainImg = document.getElementById("mainImg");
 
     mainImg.onerror = function() {
-      console.warn("Image fallback for", currentTarget.name);
-      if (this.src !== currentTarget.ultra4K) {
-        this.src = currentTarget.ultra4K;
+      if (this.src !== currentTarget.masterDiscovery) {
+        this.src = currentTarget.masterDiscovery;
       }
     };
 
@@ -581,8 +554,8 @@
           </div>
           <div class="target-desc">${t.desc}</div>
           <div class="target-stats-mini">
-            <span>📍 ${t.dist}</span>
-            <span>🌐 ${t.radius}</span>
+            <span>DIST: ${t.dist}</span>
+            <span>DIM: ${t.radius}</span>
           </div>
         `;
         list.appendChild(card);
@@ -625,7 +598,7 @@
     function updateLoupeZoom(val) {
       loupeMultiplier = parseFloat(val);
       document.getElementById("loupeZoomVal").innerText = val + "x";
-      document.getElementById("loupeTag").innerText = "8K LOUPE " + val + "x";
+      document.getElementById("loupeTag").innerText = val + "x LOUPE";
     }
 
     const stage = document.getElementById("stage");
