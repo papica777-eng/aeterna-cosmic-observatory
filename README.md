@@ -65,10 +65,10 @@ Ocean Basin:      Central Substellar Liquid Ocean with convective atmospheric ci
 ```
 
 ### Primary Orbital Discovery View (SGL 550 AU Wavefront Inversion):
-![TRAPPIST-1e Orbital Revelation](./assets/trappist_1e_world_revelation.jpg)
+![TRAPPIST-1e Orbital Revelation](./assets/trappist_1e_clean_master.jpg)
 
 ### Low-Orbit (300 km Altitude) Surface Topography:
-![TRAPPIST-1e Surface from 300 km](./assets/exoplanet_surface_close_orbit.jpg)
+![TRAPPIST-1e Surface from 300 km](./assets/exoplanet_surface_clean_master.jpg)
 
 ### Multi-Panel Topographic Inversion & Physical Profile:
 ![TRAPPIST-1e Multi-Panel Masterpiece](./assets/trappist_1e_godmode_masterpiece_4k.png)
@@ -87,6 +87,9 @@ Ocean Coverage:   ~65% Global Liquid Surface with continental shields
 ====================================================================================================
 ```
 
+### Primary Orbital Discovery View:
+![Kepler-1649c Orbital Revelation](./assets/kepler_1649c_clean_master.jpg)
+
 ### Multi-Panel Topographic Inversion:
 ![Kepler-1649c Multi-Panel Masterpiece](./assets/kepler_1649c_godmode_masterpiece_4k.png)
 
@@ -103,45 +106,27 @@ Climate Type:     Cold Terrestrial / High Greenhouse Glacial Ecosystem
 ====================================================================================================
 ```
 
+### Primary Orbital Discovery View:
+![Kepler-186f Orbital Revelation](./assets/kepler_186f_clean_master.jpg)
+
 ### Multi-Panel Topographic Inversion:
 ![Kepler-186f Multi-Panel Masterpiece](./assets/kepler_186f_godmode_masterpiece_4k.png)
 
 ---
 
-## 6. MATHEMATICAL & ALGORITHMIC SPECIFICATIONS
+## 6. CALIBRATION ANCHOR: PLANET EARTH
 
 ```
-[Raw Deep Space Telescope Feed / SGL Ingestion]
-                      │
-                      ▼
-    [Dark Channel Cosmic De-Glare / Glare Stripping]
-                      │
-                      ▼
-    [Richardson-Lucy Optical PSF Deconvolution 25x]
-                      │
-                      ▼
-    [Separable Lanczos-5 Sinc 10-tap 4K Resampling]
-                      │
-                      ▼
-    [Iterative Error Back-Projection (IBP) with TV Regularization]
-                      │
-                      ▼
-    [Laplace-Beltrami 2nd-Order Micro-Edge Sharpening]
-                      │
-                      ▼
-    [4K Lossless Master Matrix Output]
+====================================================================================================
+Instrument:       Earth Polychromatic Imaging Camera (EPIC) on DSCOVR Satellite
+Location:         Sun-Earth L1 Lagrange Point (1.5 Million Kilometers)
+Dimensions:       Radius: 1.00 R_Earth | Mass: 1.00 M_Earth | Surface Gravity: 1.00 g
+Purpose:          Ground Truth Photometric, Spectral, and Wavefront Calibration Reference
+====================================================================================================
 ```
 
-### Mathematical Formulations:
-
-1. **Bessel Wavefront Optical Amplification ($10^{11}\times$ at 550 AU):**
-   $$I(r) = 4\pi^2 \frac{r_g}{\lambda} J_0^2\left(\frac{2\pi r R_\odot}{\lambda z}\right)$$
-
-2. **Iterative Error Back-Projection (IBP):**
-   $$x_{k+1} = x_k + \alpha \left( B^T D^T (y - D B x_k) \right) - \lambda_{\text{TV}} \nabla_{\text{TV}}(x_k)$$
-
-3. **Laplace-Beltrami Differential Sharpener:**
-   $$\Delta_{\text{LB}} f = \frac{1}{\sqrt{|g|}} \partial_i \left( \sqrt{|g|} g^{ij} \partial_j f \right)$$
+### Direct Observation Calibration View:
+![Planet Earth Calibration Anchor](./assets/epic_earth_clean_master.jpg)
 
 ---
 
